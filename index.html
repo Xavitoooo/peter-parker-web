@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peter Parker — Queens, NY</title>
+<meta name="description" content="La web personal de Peter Parker: su barrio, sus fotos, su vida con y sin máscara, sus trajes y su colección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e11d2e;--blue:#1b3a8a;--ink:#0b0d14;--paper:#f3ecdc;--gold:#ffc83d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--ink);color:var(--paper);font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden;cursor:none}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:.9}
+.marker{font-family:'Permanent Marker',cursive}
+#web{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,nav,footer{position:relative;z-index:2}
+/* cursor */
+#cur{position:fixed;width:34px;height:34px;border:2px solid var(--red);border-radius:50%;pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:difference}
+#cur.big{width:70px;height:70px;background:#fff3}
+@media(hover:none){body{cursor:auto}#cur{display:none}}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;z-index:50;background:linear-gradient(#0b0d14ee,#0b0d1400)}
+nav .logo{font-family:'Bebas Neue';font-size:28px;letter-spacing:.06em}
+nav .logo b{color:var(--red)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;text-transform:uppercase;letter-spacing:.12em}
+nav li a{position:relative;padding:4px 0}
+nav li a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--red);transition:width .3s}
+nav li a:hover:after{width:100%}
+@media(max-width:760px){nav ul{display:none}}
+section{padding:120px 4vw;position:relative}
+.tag{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin-bottom:18px;display:block}
+/* hero */
+#hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding-top:80px;perspective:1000px;overflow:hidden}
+.hero-in{transform-style:preserve-3d;transition:transform .15s ease-out}
+.hero h1,#hero h1{font-size:clamp(90px,20vw,300px);line-height:.82;}
+#hero h1 span{display:block}
+#hero h1 .l2{color:transparent;-webkit-text-stroke:2px var(--paper);transform:translateZ(60px)}
+#hero h1 .l1{transform:translateZ(20px)}
+#hero p.sub{max-width:520px;margin:28px auto 0;font-size:18px;opacity:.8}
+.badge{display:inline-block;margin-top:34px;padding:14px 28px;background:#c4101f;color:#fff;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;border-radius:2px;transition:transform .2s,box-shadow .2s;box-shadow:6px 6px 0 var(--blue)}
+.badge:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--blue)}
+.scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+.ticker{overflow:hidden;white-space:nowrap;background:var(--red);padding:14px 0;transform:rotate(-1.5deg);margin:0 -2vw;position:relative;z-index:3}
+.ticker div{display:block;text-align:center;white-space:normal;font-family:'Bebas Neue';font-size:30px;letter-spacing:.08em}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* barrio */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.about h2{font-size:clamp(56px,8vw,130px)}
+.about p{font-size:19px;line-height:1.6;opacity:.85;margin-top:24px;max-width:520px}
+.map{aspect-ratio:1;border-radius:6px;background:#10162a;border:1px solid #ffffff1c;position:relative;overflow:hidden;box-shadow:0 30px 80px #000a}
+.map svg{width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-100%);background:var(--paper);color:var(--ink);padding:6px 10px;font-size:12px;font-weight:700;border-radius:3px;white-space:nowrap;cursor:none;transition:transform .2s,background .2s}
+.pin:after{content:"";position:absolute;left:50%;bottom:-6px;border:6px solid transparent;border-top-color:var(--paper);border-bottom:0;transform:translateX(-50%)}
+.pin:hover{background:var(--red);color:#fff;transform:translate(-50%,-110%) scale(1.1)}
+.pin:hover:after{border-top-color:var(--red)}
+.mapinfo{position:absolute;left:14px;bottom:14px;right:14px;background:#0b0d14e6;padding:12px 14px;font-size:14px;border-left:3px solid var(--red)}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+/* fotos */
+#fotos h2,#dual h2,#trajes h2,#coleccion h2{font-size:clamp(56px,9vw,150px)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px;perspective:1200px}
+.photo{aspect-ratio:3/4;position:relative;background:var(--paper);padding:10px 10px 44px;color:var(--ink);box-shadow:0 20px 40px #0009;transition:transform .35s cubic-bezier(.2,.7,.2,1);transform:rotate(var(--r,0deg))}
+.photo:nth-child(odd){margin-top:40px}
+.photo:hover{transform:rotate(0) scale(1.06) translateZ(40px);z-index:5}
+.photo .img{width:100%;height:100%;display:grid;place-items:center;font-size:64px;overflow:hidden}
+.photo .cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:'Permanent Marker';font-size:15px}
+.photo:before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;background:#ffc83d99;transform:translateX(-50%) rotate(-3deg)}
+@media(max-width:860px){.gallery{grid-template-columns:repeat(2,1fr)}}
+/* dual */
+.dual{margin-top:50px;position:relative;height:min(72vh,640px);border-radius:6px;overflow:hidden;user-select:none;touch-action:none;cursor:ew-resize;box-shadow:0 30px 80px #000a}
+.side{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px}
+.side.peter{background:linear-gradient(135deg,#d9cdb0,#9fb4d6);color:var(--ink)}
+.side.spidey{background:radial-gradient(circle at 70% 30%,#e11d2e,#4b0710 70%);clip-path:inset(0 0 0 var(--x,50%))}
+.side h3{font-size:clamp(50px,8vw,120px)}
+.side p{max-width:380px;margin:14px auto 0;font-size:17px;line-height:1.5}
+.side .big{font-size:clamp(90px,14vw,200px);line-height:1}
+.handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;z-index:4}
+.handle:after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--ink);font-size:11px;padding:12px 10px;border-radius:30px;letter-spacing:2px;white-space:nowrap}
+/* trajes */
+.suits{display:flex;gap:22px;margin-top:50px;overflow-x:auto;padding:20px 4vw 40px;margin-left:-4vw;margin-right:-4vw;scroll-snap-type:x mandatory;perspective:1200px;scrollbar-width:none}
+.suits::-webkit-scrollbar{display:none}
+.suit{flex:0 0 min(340px,78vw);height:480px;border-radius:10px;padding:26px;position:relative;scroll-snap-align:center;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 25px 50px #000a}
+.suit .num{position:absolute;top:12px;right:20px;font-family:'Bebas Neue';font-size:120px;opacity:.18;line-height:1}
+.suit .ico{position:absolute;top:50px;left:50%;transform:translateX(-50%) translateZ(70px);font-size:130px;filter:drop-shadow(0 20px 20px #0008)}
+.suit h3{font-size:48px;transform:translateZ(40px)}
+.suit p{font-size:14px;opacity:.85;margin-top:8px;transform:translateZ(25px)}
+.suit .glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#fff4,transparent 50%);pointer-events:none}
+/* coleccion */
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:50px}
+.item{background:#ffffff0a;border:1px solid #ffffff1a;border-radius:8px;padding:22px;transition:transform .3s,border-color .3s,background .3s}
+.item:hover{transform:translateY(-8px);border-color:var(--red);background:#ffffff12}
+.item .pic{height:170px;display:grid;place-items:center;font-size:84px;border-radius:6px;margin-bottom:16px}
+.item h3{font-size:30px}
+.item small{opacity:.6;display:block;margin:6px 0 14px;font-size:13px}
+.item .row{display:flex;justify-content:space-between;align-items:center}
+.item button{background:var(--paper);color:var(--ink);border:0;padding:9px 16px;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:none;border-radius:2px;transition:background .2s,color .2s}
+.item button:hover{background:var(--red);color:#fff}
+#cart{position:fixed;right:4vw;bottom:24px;z-index:60;background:var(--red);padding:12px 20px;border-radius:40px;font-weight:700;font-size:14px;box-shadow:0 8px 20px #0008;transition:transform .2s}
+#cart.pop{transform:scale(1.2)}
+/* contacto */
+#contacto{text-align:center;padding-bottom:60px}
+#contacto h2{font-size:clamp(70px,15vw,240px)}
+#contacto p{margin:20px auto;max-width:460px;opacity:.8}
+.note{display:inline-block;margin-top:20px;font-size:13px;opacity:.55}
+footer{text-align:center;padding:30px;font-size:12px;opacity:.5;letter-spacing:.1em}
+.sense{position:fixed;inset:0;z-index:40;pointer-events:none;box-shadow:inset 0 0 0 0 #e11d2e;transition:box-shadow .15s}
+.sense.on{box-shadow:inset 0 0 120px 20px #e11d2e44}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div class="sense" id="sense"></div>
+<canvas id="web"></canvas>
+
+<nav>
+  <a href="#hero" class="logo">P<b>.</b>PARKER</a>
+  <ul>
+    <li><a href="#barrio">Barrio</a></li>
+    <li><a href="#fotos">Fotos</a></li>
+    <li><a href="#dual">Con / sin máscara</a></li>
+    <li><a href="#trajes">Trajes</a></li>
+    <li><a href="#coleccion">Colección</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<main>
+<section id="hero" class="hero">
+  <div class="hero-in" id="heroIn">
+    
+    <h1><span class="l1">PETER</span><span class="l2">PARKER</span></h1>
+    <p class="sub">Estudiante. Fotógrafo freelance. Siempre llego tarde. Esta es mi web — la de verdad, la que no sale en el Daily Bugle.</p>
+    <a href="#barrio" class="badge">Entrar a mi mundo</a>
+  </div>
+  <div class="scroll">scroll ↓</div>
+</section>
+
+<div class="ticker"><div id="tk"></div></div>
+
+<section id="barrio">
+  <div class="about">
+    <div class="rv">
+      
+      <h2>QUEENS,<br>NUEVA YORK</h2>
+      <p>Bodegas abiertas hasta las 3am, el tren 7 pasando por encima, la tía May cocinando los domingos. Aquí crecí, aquí hago mis fotos y aquí, si suena el sentido arácnido, ya sabes dónde buscarme.</p>
+      <p class="marker" style="color:var(--gold);font-size:22px">Pasa el ratón por el mapa →</p>
+    </div>
+    <div class="map rv">
+      <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+        <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff10"/></pattern></defs>
+        <rect width="400" height="400" fill="url(#g)"/>
+        <path d="M0 300 C120 260 200 330 400 240" stroke="#1b3a8a" stroke-width="26" fill="none" opacity=".7"/>
+        <path d="M60 0 L140 400M0 120 L400 160M250 0 L300 400M0 230 L400 200" stroke="#ffffff22" stroke-width="5" fill="none"/>
+        <path d="M0 80 L400 330" stroke="#e11d2e66" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+      </svg>
+      <div class="pin" style="left:24%;top:42%" data-i="🏠 Casa de la tía May — 20 Ingram Street. Siempre hay tarta.">Casa</div>
+      <div class="pin" style="left:62%;top:30%" data-i="🏫 Midtown High — donde llego tarde cada mañana.">Instituto</div>
+      <div class="pin" style="left:44%;top:68%" data-i="🥪 Bodega de Delmar — el mejor bocata de las 2am.">Bodega</div>
+      <div class="pin" style="left:80%;top:62%" data-i="🚇 Estación del tren 7 — el mejor mirador de Queens.">Tren 7</div>
+      <div class="pin" style="left:30%;top:20%" data-i="📸 Azotea favorita — mi sitio para pensar y revelar fotos.">Azotea</div>
+      <div class="mapinfo" id="mapinfo">📍 Toca un punto para ver mi barrio.</div>
+    </div>
+  </div>
+</section>
+
+<section id="fotos">
+  
+  <h2 class="rv">MI CARRETE</h2>
+  <div class="gallery" id="gal"></div>
+</section>
+
+<section id="dual">
+  
+  <h2 class="rv">CON Y SIN MÁSCARA</h2>
+  <div class="dual rv" id="dual-box">
+    <div class="side peter"><div><div class="big">📚</div><h3>PETER</h3><p>Deberes sin hacer, examen de química mañana, pizza en una mano y cámara en la otra. Intentando que nadie note las ojeras.</p></div></div>
+    <div class="side spidey"><div><div class="big">🕷️</div><h3>SPIDER-MAN</h3><p>Medianoche, azotea, ciudad entera a mis pies. Un chiste malo por cada villano. Arrastra la barra para cambiar de vida.</p></div></div>
+    <div class="handle"></div>
+  </div>
+</section>
+
+<section id="trajes">
+  
+  <h2 class="rv">EL ARMARIO</h2>
+  <div class="suits" id="suits"></div>
+</section>
+
+<section id="coleccion">
+  
+  <h2 class="rv">MI COLECCIÓN</h2>
+  <div class="shop" id="shop"></div>
+</section>
+
+<section id="contacto">
+  
+  <h2>HOLA,<br>VECINO</h2>
+  <p>¿Una foto exclusiva? ¿Una mano con los villanos del barrio? Escríbeme, aunque tarde en contestar.</p>
+  <a class="badge" href="mailto:peter@dailybugle.example">peter@dailybugle.example</a><br>
+  <span class="note">Web de fans, no oficial. Spider-Man y Peter Parker son © Marvel.</span>
+</section>
+</main>
+<footer>© QUEENS, NY · HECHO CON TELARAÑA</footer>
+<div id="cart">🛒 <span id="cn">0</span></div>
+
+<script>
+/* ---------- datos ---------- */
+const $=s=>document.querySelector(s);
+$('#tk').innerHTML=('<span>YOUR FRIENDLY NEIGHBORHOOD ✦ QUEENS ✦ CON GRAN PODER ✦ GRAN RESPONSABILIDAD ✦ SENTIDO ARÁCNIDO ✦ </span>').repeat(1);
+
+const photos=[
+ ['📸','Puente de Queensboro','#3a4a7a,#c7a35a'],['🌆','Atardecer, tren 7','#e11d2e,#1b1b3a'],
+ ['🍕','Pizza de las 3am','#c97b2a,#3a1d10'],['🏙️','Azotea, 22:40','#1b3a8a,#0b0d14'],
+ ['🐈','El gato de la bodega','#6a5a3a,#d9cdb0'],['🕸️','Algo se movió…','#222,#e11d2e'],
+ ['🚕','Taxis en Forest Hills','#ffc83d,#3a3a3a'],['🌧️','Lluvia sobre Queens','#2a3a5a,#7a8fb0']];
+$('#gal').innerHTML=photos.map((p,i)=>`<div class="photo rv" style="--r:${(i%2?1:-1)*(2+i%3)}deg;transition-delay:${i*60}ms"><div class="img" style="background:linear-gradient(135deg,${p[2].split(',').join(',')})"><span>${p[0]}</span></div><div class="cap">${p[1]}</div></div>`).join('');
+
+const suits=[
+ ['Clásico','Rojo y azul. El de siempre, cosido por mí a las 4am.','🕷️','#e11d2e,#1b3a8a'],
+ ['Iron Spider','Regalo de Tony. Patas mecánicas y mucha responsabilidad.','🦾','#b8860b,#7a0d14'],
+ ['Negro / Simbionte','Más fuerte, más rápido… y no del todo yo.','🖤','#111,#3a3a3a'],
+ ['Blanco y Rojo','Edición sigilo. Para noches sin luna.','🤍','#ddd,#e11d2e'],
+ ['Spider-Punk','Chaqueta de pinchos. Guitarra incluida.','🎸','#2a0a3a,#e11d2e'],
+ ['Hecho en casa','El primero. Sudadera, gafas de esquí y mucho cariño.','🧵','#555,#1b3a8a']];
+$('#suits').innerHTML=suits.map((s,i)=>`<div class="suit" style="background:linear-gradient(160deg,${s[3]})"><div class="num">0${i+1}</div><div class="ico">${s[2]}</div><h3>${s[0].toUpperCase()}</h3><p>${s[1]}</p><div class="glare"></div></div>`).join('');
+
+const shop=[
+ ['Cámara Pentax K1000','Mi fiel compañera. 35mm, cero pantallas.','📷',129,'#1b3a8a'],
+ ['Lanzarredes (prototipo)','Fluido casero. Cuidado, se agota.','🧪',49,'#e11d2e'],
+ ['Máscara de repuesto','Talla única. Lavar a mano.','🎭',35,'#3a1d10'],
+ ['Póster “Con gran poder…”','Impresión A2, papel mate.','🖼️',24,'#7a5a1a'],
+ ['Sudadera Queens','Algodón. Sin telarañas visibles.','🧥',65,'#222'],
+ ['Pack de carretes','Cinco rollos B/N. Los que sobran de Peter.','🎞️',18,'#4a4a6a']];
+$('#shop').innerHTML=shop.map((s,i)=>`<div class="item rv"><div class="pic" style="background:linear-gradient(135deg,${s[4]},#0b0d14)">${s[2]}</div><h3>${s[0]}</h3><small>${s[1]}</small><div class="row"><b>${s[3]} €</b><button data-add>Añadir</button></div></div>`).join('');
+
+let cart=0;
+document.addEventListener('click',e=>{
+  if(e.target.matches('[data-add]')){cart++;$('#cn').textContent=cart;const c=$('#cart');c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),180);e.target.textContent='✓ Añadido';setTimeout(()=>e.target.textContent='Añadir',1200)}
+});
+
+/* ---------- mapa ---------- */
+document.querySelectorAll('.pin').forEach(p=>{
+  const f=()=>{$('#mapinfo').textContent=p.dataset.i};
+  p.addEventListener('mouseenter',f);p.addEventListener('click',f);
+});
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ---------- cursor ---------- */
+const cur=$('#cur');let mx=innerWidth/2,my=innerHeight/2;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+document.querySelectorAll('a,button,.pin,.suit,.photo,.dual').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('big'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+});
+
+/* ---------- hero 3D tilt ---------- */
+const hi=$('#heroIn');
+addEventListener('mousemove',e=>{
+  const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+  hi.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`;
+});
+
+/* ---------- trajes 3D tilt ---------- */
+document.querySelectorAll('.suit').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.transform=`rotateY(${(x-.5)*24}deg) rotateX(${(.5-y)*24}deg) scale(1.03)`;
+    c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%');
+  });
+  c.addEventListener('mouseleave',()=>c.style.transform='');
+});
+
+/* ---------- slider con/sin máscara ---------- */
+const box=$('#dual-box');
+function setX(cx){const r=box.getBoundingClientRect();const p=Math.max(2,Math.min(98,(cx-r.left)/r.width*100));box.style.setProperty('--x',p+'%')}
+let drag=false;
+box.addEventListener('pointerdown',e=>{drag=true;box.setPointerCapture(e.pointerId);setX(e.clientX)});
+box.addEventListener('pointermove',e=>{if(drag||e.pointerType==='mouse')setX(e.clientX)});
+box.addEventListener('pointerup',()=>drag=false);
+
+/* ---------- telarañas + sentido arácnido ---------- */
+const cv=$('#web'),cx=cv.getContext('2d');
+let W,H,nodes=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;nodes=Array.from({length:Math.min(70,Math.floor(W/20))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}))}
+size();addEventListener('resize',size);
+function draw(){
+  cx.clearRect(0,0,W,H);
+  for(const n of nodes){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1}
+  for(let i=0;i<nodes.length;i++){
+    const a=nodes[i];
+    for(let j=i+1;j<nodes.length;j++){
+      const b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<150){cx.strokeStyle=`rgba(243,236,220,${.1*(1-d/150)})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
+    }
+    const dm=Math.hypot(a.x-mx,a.y-my);
+    if(dm<220){cx.strokeStyle=`rgba(225,29,46,${.7*(1-dm/220)})`;cx.lineWidth=1.4;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mx,my);cx.stroke()}
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+let st;
+addEventListener('click',()=>{const s=$('#sense');s.classList.add('on');clearTimeout(st);st=setTimeout(()=>s.classList.remove('on'),350)});
+</script>
+</body>
+</html>
