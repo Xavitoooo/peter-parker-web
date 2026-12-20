@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--bone:#ece8e1;--ink:#0c0c0c;--mute:#8a867e;--line:#0c0c0c22}
+:root{--bone:#ece8e1;--ink:#0c0c0c;--mute:#5f5b54;--line:#0c0c0c22}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bone);color:var(--ink);font-family:'Archivo',Helvetica,Arial,sans-serif;overflow-x:hidden;cursor:none}
@@ -72,14 +72,14 @@ nav ul a:hover:after{transform:scaleX(1)}
 #track{display:flex;gap:2vw;padding:0 6vw;will-change:transform;align-items:center}
 .intro{flex:0 0 min(46vw,640px)}
 .intro h2{font-size:clamp(90px,14vw,230px)}
-.intro p{max-width:360px;margin-top:30px;font-size:15px;line-height:1.5;opacity:.7}
+.intro p{max-width:360px;margin-top:30px;font-size:15px;line-height:1.5;opacity:.85}
 .prod{flex:0 0 min(30vw,380px);position:relative}
 .prod .card{aspect-ratio:3/4.1;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .prod:hover .card{transform:scale(.97)}
 .prod .card svg{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .prod:hover .card svg{transform:scale(1.12) rotate(-2deg)}
 .prod .meta{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
-.prod .meta span:last-child{opacity:.7}
+.prod .meta span:last-child{opacity:.85}
 .sizes{display:flex;gap:6px;margin-top:12px}
 .sizes button{width:36px;height:30px;border:1px solid #ffffff44;font-size:11px;letter-spacing:.06em;transition:background .2s,color .2s}
 .sizes button:hover,.sizes button.on{background:var(--bone);color:var(--ink)}
@@ -104,12 +104,12 @@ nav ul a:hover:after{transform:scaleX(1)}
 
 /* categorias */
 #cats{background:var(--ink);color:var(--bone);padding:16vh 0 14vh;position:relative}
-#cats .hd{padding:0 3vw 6vh;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#ffffff88;display:flex;justify-content:space-between}
+#cats .hd{padding:0 3vw 6vh;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#ffffffb3;display:flex;justify-content:space-between}
 .cat{display:flex;justify-content:space-between;align-items:baseline;padding:2.2vh 3vw;border-top:1px solid #ffffff22;transition:padding .5s cubic-bezier(.2,.7,.2,1),color .3s}
 .cat:last-of-type{border-bottom:1px solid #ffffff22}
 .cat .big{font-size:clamp(70px,14vw,230px)}
 .cat small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
-#cats:hover .cat{color:#ffffff40}
+#cats:hover .cat{color:#ffffff80}
 #cats .cat:hover{color:var(--bone);padding-left:6vw}
 #prev{position:fixed;left:0;top:0;width:min(20vw,250px);aspect-ratio:3/4;z-index:90;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.7);transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
 #prev.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
@@ -328,7 +328,7 @@ const drawer=$('#drawer'),shade=$('#shade');
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
 function renderCart(){
   const n=cart.reduce((a,i)=>a+i.q,0);$('#bn').textContent=n;
-  $('#items').innerHTML=cart.length?cart.map((i,k)=>{const p=P[i.id];return `<div class="li">${cardHTML(p,false)}<div><b>${p.n}</b>Talla ${i.s}<br>${fmt(p.p)}<div class="q"><button data-d="-1" data-k="${k}">−</button>${i.q}<button data-d="1" data-k="${k}">+</button></div></div><button data-rm="${k}" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a867e">Quitar</button></div>`}).join(''):'<div class="empty">Tu bolsa está vacía.</div>';
+  $('#items').innerHTML=cart.length?cart.map((i,k)=>{const p=P[i.id];return `<div class="li">${cardHTML(p,false)}<div><b>${p.n}</b>Talla ${i.s}<br>${fmt(p.p)}<div class="q"><button data-d="-1" data-k="${k}">−</button>${i.q}<button data-d="1" data-k="${k}">+</button></div></div><button data-rm="${k}" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5f5b54">Quitar</button></div>`}).join(''):'<div class="empty">Tu bolsa está vacía.</div>';
   $('#total').textContent=fmt(cart.reduce((a,i)=>a+i.q*P[i.id].p,0));
 }
 function openBag(v=true){drawer.classList.toggle('on',v);shade.classList.toggle('on',v)}
