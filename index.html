@@ -3,312 +3,393 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Peter Parker — Queens, NY</title>
-<meta name="description" content="La web personal de Peter Parker: su barrio, sus fotos, su vida con y sin máscara, sus trajes y su colección.">
+<title>ATELIER NOVE — Colección Otoño-Invierno 26</title>
+<meta name="description" content="ATELIER NOVE: moda esencial de diseño atemporal. Colección Otoño-Invierno 26.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--red:#e11d2e;--blue:#1b3a8a;--ink:#0b0d14;--paper:#f3ecdc;--gold:#ffc83d}
+:root{--bone:#ece8e1;--ink:#0c0c0c;--mute:#8a867e;--line:#0c0c0c22}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:var(--ink);color:var(--paper);font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden;cursor:none}
-a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:.9}
-.marker{font-family:'Permanent Marker',cursive}
-#web{position:fixed;inset:0;z-index:0;pointer-events:none}
-main,nav,footer{position:relative;z-index:2}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bone);color:var(--ink);font-family:'Archivo',Helvetica,Arial,sans-serif;overflow-x:hidden;cursor:none}
+body.lock{overflow:hidden}
+a,button{color:inherit;font:inherit;background:none;border:0;cursor:none;text-decoration:none}
+svg.g{fill:currentColor}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400}
+.big{font-weight:800;font-stretch:62%;text-transform:uppercase;letter-spacing:-.02em;line-height:.8}
+
 /* cursor */
-#cur{position:fixed;width:34px;height:34px;border:2px solid var(--red);border-radius:50%;pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:difference}
-#cur.big{width:70px;height:70px;background:#fff3}
-@media(hover:none){body{cursor:auto}#cur{display:none}}
+#dot{position:fixed;left:0;top:0;z-index:300;pointer-events:none;width:12px;height:12px;border-radius:50%;background:#fff;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .25s,height .25s}
+#dot.hot{width:84px;height:84px;background:var(--bone);mix-blend-mode:normal}
+#lbl{position:fixed;left:0;top:0;z-index:301;pointer-events:none;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#000;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s}
+#lbl.on{opacity:1}
+@media(hover:none){body,a,button{cursor:auto}#dot,#lbl{display:none}}
+
+/* preloader */
+#pre{position:fixed;inset:0;z-index:500;background:var(--ink);color:var(--bone);display:flex;flex-direction:column;justify-content:space-between;padding:4vw;transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+#pre.done{transform:translateY(-100%)}
+#pre .w{font-size:clamp(70px,22vw,340px)}
+#pre .row{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+#pc{font-size:clamp(60px,12vw,180px);font-weight:300;font-stretch:62%;line-height:.8}
+
 /* nav */
-nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;z-index:50;background:linear-gradient(#0b0d14ee,#0b0d1400)}
-nav .logo{font-family:'Bebas Neue';font-size:28px;letter-spacing:.06em}
-nav .logo b{color:var(--red)}
-nav ul{display:flex;gap:28px;list-style:none;font-size:14px;text-transform:uppercase;letter-spacing:.12em}
-nav li a{position:relative;padding:4px 0}
-nav li a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--red);transition:width .3s}
-nav li a:hover:after{width:100%}
-@media(max-width:760px){nav ul{display:none}}
-section{padding:120px 4vw;position:relative}
-.tag{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin-bottom:18px;display:block}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 3vw;color:#fff;mix-blend-mode:difference;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+nav .logo{font-size:22px;font-weight:800;font-stretch:62%;letter-spacing:.02em;justify-self:start}
+nav ul{display:flex;gap:34px;list-style:none}
+nav .bag{justify-self:end}
+nav a{position:relative}
+nav ul a:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav ul a:hover:after{transform:scaleX(1)}
+@media(max-width:800px){nav ul{display:none}nav{grid-template-columns:1fr 1fr}}
+
 /* hero */
-#hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding-top:80px;perspective:1000px;overflow:hidden}
-.hero-in{transform-style:preserve-3d;transition:transform .15s ease-out}
-.hero h1,#hero h1{font-size:clamp(90px,20vw,300px);line-height:.82;}
-#hero h1 span{display:block}
-#hero h1 .l2{color:transparent;-webkit-text-stroke:2px var(--paper);transform:translateZ(60px)}
-#hero h1 .l1{transform:translateZ(20px)}
-#hero p.sub{max-width:520px;margin:28px auto 0;font-size:18px;opacity:.8}
-.badge{display:inline-block;margin-top:34px;padding:14px 28px;background:#c4101f;color:#fff;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;border-radius:2px;transition:transform .2s,box-shadow .2s;box-shadow:6px 6px 0 var(--blue)}
-.badge:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--blue)}
-.scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;animation:bob 2s infinite}
-@keyframes bob{50%{transform:translate(-50%,8px)}}
-.ticker{overflow:hidden;white-space:nowrap;background:var(--red);padding:14px 0;transform:rotate(-1.5deg);margin:0 -2vw;position:relative;z-index:3}
-.ticker div{display:block;text-align:center;white-space:normal;font-family:'Bebas Neue';font-size:30px;letter-spacing:.08em}
-@keyframes tick{to{transform:translateX(-50%)}}
-/* reveal */
-.rv{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-/* barrio */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
-.about h2{font-size:clamp(56px,8vw,130px)}
-.about p{font-size:19px;line-height:1.6;opacity:.85;margin-top:24px;max-width:520px}
-.map{aspect-ratio:1;border-radius:6px;background:#10162a;border:1px solid #ffffff1c;position:relative;overflow:hidden;box-shadow:0 30px 80px #000a}
-.map svg{width:100%;height:100%}
-.pin{position:absolute;transform:translate(-50%,-100%);background:var(--paper);color:var(--ink);padding:6px 10px;font-size:12px;font-weight:700;border-radius:3px;white-space:nowrap;cursor:none;transition:transform .2s,background .2s}
-.pin:after{content:"";position:absolute;left:50%;bottom:-6px;border:6px solid transparent;border-top-color:var(--paper);border-bottom:0;transform:translateX(-50%)}
-.pin:hover{background:var(--red);color:#fff;transform:translate(-50%,-110%) scale(1.1)}
-.pin:hover:after{border-top-color:var(--red)}
-.mapinfo{position:absolute;left:14px;bottom:14px;right:14px;background:#0b0d14e6;padding:12px 14px;font-size:14px;border-left:3px solid var(--red)}
-@media(max-width:860px){.about{grid-template-columns:1fr}}
-/* fotos */
-#fotos h2,#dual h2,#trajes h2,#coleccion h2{font-size:clamp(56px,9vw,150px)}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px;perspective:1200px}
-.photo{aspect-ratio:3/4;position:relative;background:var(--paper);padding:10px 10px 44px;color:var(--ink);box-shadow:0 20px 40px #0009;transition:transform .35s cubic-bezier(.2,.7,.2,1);transform:rotate(var(--r,0deg))}
-.photo:nth-child(odd){margin-top:40px}
-.photo:hover{transform:rotate(0) scale(1.06) translateZ(40px);z-index:5}
-.photo .img{width:100%;height:100%;display:grid;place-items:center;font-size:64px;overflow:hidden}
-.photo .cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:'Permanent Marker';font-size:15px}
-.photo:before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;background:#ffc83d99;transform:translateX(-50%) rotate(-3deg)}
-@media(max-width:860px){.gallery{grid-template-columns:repeat(2,1fr)}}
-/* dual */
-.dual{margin-top:50px;position:relative;height:min(72vh,640px);border-radius:6px;overflow:hidden;user-select:none;touch-action:none;cursor:ew-resize;box-shadow:0 30px 80px #000a}
-.side{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px}
-.side.peter{background:linear-gradient(135deg,#d9cdb0,#9fb4d6);color:var(--ink)}
-.side.spidey{background:radial-gradient(circle at 70% 30%,#e11d2e,#4b0710 70%);clip-path:inset(0 0 0 var(--x,50%))}
-.side h3{font-size:clamp(50px,8vw,120px)}
-.side p{max-width:380px;margin:14px auto 0;font-size:17px;line-height:1.5}
-.side .big{font-size:clamp(90px,14vw,200px);line-height:1}
-.handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;z-index:4}
-.handle:after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--ink);font-size:11px;padding:12px 10px;border-radius:30px;letter-spacing:2px;white-space:nowrap}
-/* trajes */
-.suits{display:flex;gap:22px;margin-top:50px;overflow-x:auto;padding:20px 4vw 40px;margin-left:-4vw;margin-right:-4vw;scroll-snap-type:x mandatory;perspective:1200px;scrollbar-width:none}
-.suits::-webkit-scrollbar{display:none}
-.suit{flex:0 0 min(340px,78vw);height:480px;border-radius:10px;padding:26px;position:relative;scroll-snap-align:center;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 25px 50px #000a}
-.suit .num{position:absolute;top:12px;right:20px;font-family:'Bebas Neue';font-size:120px;opacity:.18;line-height:1}
-.suit .ico{position:absolute;top:50px;left:50%;transform:translateX(-50%) translateZ(70px);font-size:130px;filter:drop-shadow(0 20px 20px #0008)}
-.suit h3{font-size:48px;transform:translateZ(40px)}
-.suit p{font-size:14px;opacity:.85;margin-top:8px;transform:translateZ(25px)}
-.suit .glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#fff4,transparent 50%);pointer-events:none}
-/* coleccion */
-.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:50px}
-.item{background:#ffffff0a;border:1px solid #ffffff1a;border-radius:8px;padding:22px;transition:transform .3s,border-color .3s,background .3s}
-.item:hover{transform:translateY(-8px);border-color:var(--red);background:#ffffff12}
-.item .pic{height:170px;display:grid;place-items:center;font-size:84px;border-radius:6px;margin-bottom:16px}
-.item h3{font-size:30px}
-.item small{opacity:.6;display:block;margin:6px 0 14px;font-size:13px}
-.item .row{display:flex;justify-content:space-between;align-items:center}
-.item button{background:var(--paper);color:var(--ink);border:0;padding:9px 16px;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:none;border-radius:2px;transition:background .2s,color .2s}
-.item button:hover{background:var(--red);color:#fff}
-#cart{position:fixed;right:4vw;bottom:24px;z-index:60;background:var(--red);padding:12px 20px;border-radius:40px;font-weight:700;font-size:14px;box-shadow:0 8px 20px #0008;transition:transform .2s}
-#cart.pop{transform:scale(1.2)}
-/* contacto */
-#contacto{text-align:center;padding-bottom:60px}
-#contacto h2{font-size:clamp(70px,15vw,240px)}
-#contacto p{margin:20px auto;max-width:460px;opacity:.8}
-.note{display:inline-block;margin-top:20px;font-size:13px;opacity:.55}
-footer{text-align:center;padding:30px;font-size:12px;opacity:.5;letter-spacing:.1em}
-.sense{position:fixed;inset:0;z-index:40;pointer-events:none;box-shadow:inset 0 0 0 0 #e11d2e;transition:box-shadow .15s}
-.sense.on{box-shadow:inset 0 0 120px 20px #e11d2e44}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+#hero{height:100vh;min-height:620px;position:relative;overflow:hidden;background:var(--ink);color:var(--bone)}
+#hero .word{position:absolute;left:0;right:0;top:50%;text-align:center;font-size:clamp(150px,36vw,640px);transform:translateY(-52%);white-space:nowrap;color:#ffffff12;pointer-events:none;will-change:transform}
+#hero .stage{position:absolute;inset:0;perspective:1500px;display:grid;place-items:center}
+#ring{position:relative;width:min(27vw,320px);aspect-ratio:3/4;transform-style:preserve-3d;will-change:transform;margin-top:3vh}
+.rc{position:absolute;inset:0;transform:rotateY(var(--a)) translateZ(var(--rad,520px));backface-visibility:hidden}
+.card{width:100%;height:100%;background:var(--c);display:grid;place-items:center;position:relative;overflow:hidden}
+.card svg{width:72%;color:var(--gc,#fff)}
+.card .nm{position:absolute;left:12px;bottom:10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gc,#fff);opacity:.9}
+.hero-foot{position:absolute;left:3vw;right:3vw;bottom:3vh;display:flex;justify-content:space-between;align-items:flex-end;z-index:3;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.hero-foot .serif{font-size:clamp(34px,5vw,76px);text-transform:none;letter-spacing:0;line-height:.95}
+.hero-foot .sc{display:flex;align-items:center;gap:12px}
+.hero-foot .sc i{display:block;width:1px;height:46px;background:var(--bone);transform-origin:top;animation:ln 2s infinite}
+@keyframes ln{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:700px){#ring{width:46vw;--s:1}.hero-foot{flex-direction:column;align-items:flex-start;gap:16px}}
+
+/* manifesto */
+#mani{height:320vh;position:relative}
+#mani .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 6vw}
+#mani p{font-size:clamp(34px,6.2vw,104px);font-weight:700;font-stretch:75%;line-height:.98;letter-spacing:-.02em;max-width:18em}
+#mani p span{opacity:.14;transition:opacity .2s}
+#mani .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:34px;color:var(--mute)}
+
+/* collection horizontal */
+#coll{position:relative;background:var(--ink);color:var(--bone)}
+#coll .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+#track{display:flex;gap:2vw;padding:0 6vw;will-change:transform;align-items:center}
+.intro{flex:0 0 min(46vw,640px)}
+.intro h2{font-size:clamp(90px,14vw,230px)}
+.intro p{max-width:360px;margin-top:30px;font-size:15px;line-height:1.5;opacity:.7}
+.prod{flex:0 0 min(30vw,380px);position:relative}
+.prod .card{aspect-ratio:3/4.1;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.prod:hover .card{transform:scale(.97)}
+.prod .card svg{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.prod:hover .card svg{transform:scale(1.12) rotate(-2deg)}
+.prod .meta{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.prod .meta span:last-child{opacity:.7}
+.sizes{display:flex;gap:6px;margin-top:12px}
+.sizes button{width:36px;height:30px;border:1px solid #ffffff44;font-size:11px;letter-spacing:.06em;transition:background .2s,color .2s}
+.sizes button:hover,.sizes button.on{background:var(--bone);color:var(--ink)}
+.add{margin-top:10px;width:100%;padding:13px;background:var(--bone);color:var(--ink);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;transition:background .2s}
+.add:hover{background:#fff}
+.endcard{flex:0 0 min(30vw,380px);font-size:clamp(50px,7vw,110px)}
+@media(max-width:800px){.prod,.endcard{flex-basis:70vw}.intro{flex-basis:80vw}}
+#prog{position:absolute;left:6vw;right:6vw;bottom:5vh;height:1px;background:#ffffff2a}
+#prog i{display:block;height:100%;background:var(--bone);width:0}
+
+/* lookbook */
+#look{height:420vh;position:relative;background:var(--bone)}
+#look .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.lk{position:absolute;inset:0;background:var(--c);color:var(--gc);display:grid;place-items:center;will-change:clip-path}
+.lk svg{height:74vh;width:auto;will-change:transform}
+.lk .cap{position:absolute;left:3vw;bottom:5vh;max-width:380px}
+.lk .cap h3{font-size:clamp(46px,7vw,110px);font-weight:800;font-stretch:62%;text-transform:uppercase;line-height:.82;letter-spacing:-.02em}
+.lk .cap p{margin-top:16px;font-size:14px;line-height:1.5;opacity:.85}
+.lk .no{position:absolute;right:3vw;top:14vh;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.lk .ghost{position:absolute;right:-2vw;bottom:-4vh;font-size:clamp(200px,38vw,620px);opacity:.1;line-height:.75}
+#lkt{position:absolute;left:3vw;top:14vh;z-index:5;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#fff;mix-blend-mode:difference}
+
+/* categorias */
+#cats{background:var(--ink);color:var(--bone);padding:16vh 0 14vh;position:relative}
+#cats .hd{padding:0 3vw 6vh;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#ffffff88;display:flex;justify-content:space-between}
+.cat{display:flex;justify-content:space-between;align-items:baseline;padding:2.2vh 3vw;border-top:1px solid #ffffff22;transition:padding .5s cubic-bezier(.2,.7,.2,1),color .3s}
+.cat:last-of-type{border-bottom:1px solid #ffffff22}
+.cat .big{font-size:clamp(70px,14vw,230px)}
+.cat small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+#cats:hover .cat{color:#ffffff40}
+#cats .cat:hover{color:var(--bone);padding-left:6vw}
+#prev{position:fixed;left:0;top:0;width:min(20vw,250px);aspect-ratio:3/4;z-index:90;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.7);transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+#prev.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media(hover:none){#prev{display:none}}
+
+/* tiendas + footer */
+#store{padding:16vh 3vw 10vh;display:grid;grid-template-columns:1fr 1fr;gap:6vw;border-bottom:1px solid var(--line)}
+#store h2{font-size:clamp(60px,9vw,150px)}
+.cities{list-style:none}
+.cities li{display:flex;justify-content:space-between;padding:20px 0;border-top:1px solid var(--line);font-size:18px;font-weight:600;letter-spacing:.02em}
+.cities li span{font-weight:400;color:var(--mute);font-size:14px}
+@media(max-width:800px){#store{grid-template-columns:1fr}}
+footer{padding:8vh 3vw 3vh;overflow:hidden}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3vw;font-size:14px;line-height:2}
+.fcols h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;font-weight:600}
+.news{display:flex;border-bottom:1px solid var(--ink);margin-top:10px;max-width:420px}
+.news input{flex:1;background:none;border:0;padding:12px 0;font:inherit;outline:none;color:var(--ink)}
+.news button{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.fword{font-size:clamp(100px,40vw,760px);margin-top:6vh;white-space:nowrap;text-align:center;line-height:.74}
+.legal{display:flex;justify-content:space-between;margin-top:3vh;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);gap:20px;flex-wrap:wrap}
+@media(max-width:800px){.fcols{grid-template-columns:1fr 1fr}}
+
+/* bolsa */
+#shade{position:fixed;inset:0;background:#0009;z-index:200;opacity:0;pointer-events:none;transition:opacity .4s}
+#shade.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:210;background:var(--bone);transform:translateX(100%);transition:transform .6s cubic-bezier(.77,0,.18,1);display:flex;flex-direction:column;padding:26px}
+#drawer.on{transform:none}
+#drawer .top{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding-bottom:18px;border-bottom:1px solid var(--line)}
+#items{flex:1;overflow:auto;padding:10px 0}
+.li{display:grid;grid-template-columns:78px 1fr auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center;font-size:13px}
+.li .card{aspect-ratio:3/4}
+.li .card svg{width:70%}
+.li b{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:12px;margin-bottom:4px}
+.li .q{display:flex;gap:12px;margin-top:8px;align-items:center}
+.li .q button{width:24px;height:24px;border:1px solid var(--line);line-height:1}
+.empty{padding:40px 0;color:var(--mute);font-size:14px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:15px;padding:18px 0;text-transform:uppercase;letter-spacing:.06em}
+.pay{background:var(--ink);color:var(--bone);padding:18px;text-align:center;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;width:100%}
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,40px);background:var(--ink);color:var(--bone);padding:14px 22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;z-index:400;opacity:0;transition:.4s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(prefers-reduced-motion:reduce){#pre{display:none}.hero-foot .sc i{animation:none}}
 </style>
 </head>
-<body>
-<div id="cur"></div>
-<div class="sense" id="sense"></div>
-<canvas id="web"></canvas>
+<body class="lock">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="coat" viewBox="0 0 200 260"><path d="M72 18 100 36 128 18 170 44 184 128 160 132 158 246 42 246 40 132 16 128 30 44Z"/><path d="M100 36 L100 246" stroke="#0004" stroke-width="2" fill="none"/><path d="M72 18 100 90 128 18" stroke="#0003" stroke-width="2" fill="none"/></symbol>
+    <symbol id="tee" viewBox="0 0 200 260"><path d="M62 30 86 22Q100 42 114 22L138 30 182 76 158 100 142 84V226H58V84L42 100 18 76Z"/></symbol>
+    <symbol id="pants" viewBox="0 0 200 260"><path d="M54 18H146L156 244H110L100 96 90 244H44Z"/><path d="M54 36H146" stroke="#0004" stroke-width="2"/></symbol>
+    <symbol id="dress" viewBox="0 0 200 260"><path d="M80 14 100 34 120 14 134 38 122 104 166 246H34L78 104 66 38Z"/><path d="M78 104H122" stroke="#0004" stroke-width="2"/></symbol>
+    <symbol id="bag" viewBox="0 0 200 260"><path d="M42 98H158L170 234H30Z"/><path d="M74 98Q74 46 100 46 126 46 126 98" fill="none" stroke="currentColor" stroke-width="8"/><path d="M42 124H158" stroke="#0004" stroke-width="2"/></symbol>
+    <symbol id="shoe" viewBox="0 0 200 260"><path d="M14 150V116Q56 120 78 94L100 106Q132 132 184 144Q196 164 190 182H20Z"/><path d="M14 182H190" stroke="#0005" stroke-width="5"/><path d="M84 100 96 116M98 108 110 124M112 116 124 132" stroke="#0004" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<div id="dot"></div><div id="lbl"></div>
+
+<div id="pre">
+  <div class="row"><span>Atelier Nove</span><span>Colección AW26</span></div>
+  <div class="big w">NOVE</div>
+  <div class="row" style="align-items:flex-end"><span>Cargando colección</span><span id="pc">0</span></div>
+</div>
 
 <nav>
-  <a href="#hero" class="logo">P<b>.</b>PARKER</a>
+  <a href="#hero" class="logo">NOVE</a>
   <ul>
-    <li><a href="#barrio">Barrio</a></li>
-    <li><a href="#fotos">Fotos</a></li>
-    <li><a href="#dual">Con / sin máscara</a></li>
-    <li><a href="#trajes">Trajes</a></li>
-    <li><a href="#coleccion">Colección</a></li>
-    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#coll">Colección</a></li>
+    <li><a href="#look">Lookbook</a></li>
+    <li><a href="#cats">Categorías</a></li>
+    <li><a href="#store">Tiendas</a></li>
   </ul>
+  <a href="#" class="bag" id="openBag" data-cursor="Abrir">Bolsa (<span id="bn">0</span>)</a>
 </nav>
 
-<main>
-<section id="hero" class="hero">
-  <div class="hero-in" id="heroIn">
-    
-    <h1><span class="l1">PETER</span><span class="l2">PARKER</span></h1>
-    <p class="sub">Estudiante. Fotógrafo freelance. Siempre llego tarde. Esta es mi web — la de verdad, la que no sale en el Daily Bugle.</p>
-    <a href="#barrio" class="badge">Entrar a mi mundo</a>
+<section id="hero">
+  <div class="word big" id="hword">NOVE</div>
+  <div class="stage"><div id="ring"></div></div>
+  <div class="hero-foot">
+    <div><span>Otoño — Invierno 26</span><div class="serif">Menos ruido,<br>más prenda.</div></div>
+    <div class="sc"><i></i><span>Desliza</span></div>
   </div>
-  <div class="scroll">scroll ↓</div>
 </section>
 
-<div class="ticker"><div id="tk"></div></div>
+<section id="mani">
+  <div class="pin">
+    <div class="k">Manifiesto</div>
+    <p id="mp">Hacemos ropa para quien no necesita llamar la atención. Cortes limpios, tejidos nobles y colores que duran más que una temporada. Nueve prendas esenciales, pensadas para combinarse entre sí y con todo lo que ya tienes.</p>
+  </div>
+</section>
 
-<section id="barrio">
-  <div class="about">
-    <div class="rv">
-      
-      <h2>QUEENS,<br>NUEVA YORK</h2>
-      <p>Bodegas abiertas hasta las 3am, el tren 7 pasando por encima, la tía May cocinando los domingos. Aquí crecí, aquí hago mis fotos y aquí, si suena el sentido arácnido, ya sabes dónde buscarme.</p>
-      <p class="marker" style="color:var(--gold);font-size:22px">Pasa el ratón por el mapa →</p>
+<section id="coll">
+  <div class="pin">
+    <div id="track">
+      <div class="intro"><h2 class="big">Las<br><span class="serif" style="font-weight:400;text-transform:none;letter-spacing:0">nueve</span><br>piezas</h2><p>Seis de ellas, hoy. Elige talla, añade a la bolsa y sigue desplazando — la colección se mueve contigo.</p></div>
+      <div id="prods" style="display:contents"></div>
+      <div class="endcard big">Ver<br>todo →</div>
     </div>
-    <div class="map rv">
-      <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
-        <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff10"/></pattern></defs>
-        <rect width="400" height="400" fill="url(#g)"/>
-        <path d="M0 300 C120 260 200 330 400 240" stroke="#1b3a8a" stroke-width="26" fill="none" opacity=".7"/>
-        <path d="M60 0 L140 400M0 120 L400 160M250 0 L300 400M0 230 L400 200" stroke="#ffffff22" stroke-width="5" fill="none"/>
-        <path d="M0 80 L400 330" stroke="#e11d2e66" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
-      </svg>
-      <div class="pin" style="left:24%;top:42%" data-i="🏠 Casa de la tía May — 20 Ingram Street. Siempre hay tarta.">Casa</div>
-      <div class="pin" style="left:62%;top:30%" data-i="🏫 Midtown High — donde llego tarde cada mañana.">Instituto</div>
-      <div class="pin" style="left:44%;top:68%" data-i="🥪 Bodega de Delmar — el mejor bocata de las 2am.">Bodega</div>
-      <div class="pin" style="left:80%;top:62%" data-i="🚇 Estación del tren 7 — el mejor mirador de Queens.">Tren 7</div>
-      <div class="pin" style="left:30%;top:20%" data-i="📸 Azotea favorita — mi sitio para pensar y revelar fotos.">Azotea</div>
-      <div class="mapinfo" id="mapinfo">📍 Toca un punto para ver mi barrio.</div>
-    </div>
+    <div id="prog"><i></i></div>
   </div>
 </section>
 
-<section id="fotos">
-  
-  <h2 class="rv">MI CARRETE</h2>
-  <div class="gallery" id="gal"></div>
-</section>
-
-<section id="dual">
-  
-  <h2 class="rv">CON Y SIN MÁSCARA</h2>
-  <div class="dual rv" id="dual-box">
-    <div class="side peter"><div><div class="big">📚</div><h3>PETER</h3><p>Deberes sin hacer, examen de química mañana, pizza en una mano y cámara en la otra. Intentando que nadie note las ojeras.</p></div></div>
-    <div class="side spidey"><div><div class="big">🕷️</div><h3>SPIDER-MAN</h3><p>Medianoche, azotea, ciudad entera a mis pies. Un chiste malo por cada villano. Arrastra la barra para cambiar de vida.</p></div></div>
-    <div class="handle"></div>
+<section id="look">
+  <div class="pin" id="lkpin">
+    <div id="lkt">Lookbook AW26 — <span id="lkn">01</span>/03</div>
   </div>
 </section>
 
-<section id="trajes">
-  
-  <h2 class="rv">EL ARMARIO</h2>
-  <div class="suits" id="suits"></div>
+<section id="cats">
+  <div class="hd"><span>Comprar por</span><span>04 secciones</span></div>
+  <a href="#coll" class="cat" data-i="0" data-cursor="Ver"><span class="big">Mujer</span><small>128 prendas</small></a>
+  <a href="#coll" class="cat" data-i="2" data-cursor="Ver"><span class="big">Hombre</span><small>114 prendas</small></a>
+  <a href="#coll" class="cat" data-i="4" data-cursor="Ver"><span class="big">Accesorios</span><small>46 piezas</small></a>
+  <a href="#coll" class="cat" data-i="5" data-cursor="Ver"><span class="big">Calzado</span><small>38 pares</small></a>
+</section>
+<div id="prev"></div>
+
+<section id="store">
+  <h2 class="big">Visita<br><span class="serif" style="text-transform:none;letter-spacing:0;font-weight:400">las tiendas</span></h2>
+  <ul class="cities">
+    <li>Madrid <span>Calle Serrano 41 · 10–21h</span></li>
+    <li>Barcelona <span>Passeig de Gràcia 76 · 10–21h</span></li>
+    <li>Valencia <span>Colón 18 · 10–21h</span></li>
+    <li>Sevilla <span>Sierpes 9 · 10–21h</span></li>
+    <li>Bilbao <span>Gran Vía 22 · 10–20:30h</span></li>
+  </ul>
 </section>
 
-<section id="coleccion">
-  
-  <h2 class="rv">MI COLECCIÓN</h2>
-  <div class="shop" id="shop"></div>
-</section>
+<footer>
+  <div class="fcols">
+    <div><h4>Newsletter</h4><p>Nuevas colecciones y acceso anticipado.</p>
+      <form class="news" id="nf"><input type="email" placeholder="Tu email" required aria-label="Email"><button>Suscribirme</button></form></div>
+    <div><h4>Ayuda</h4><p>Envíos<br>Devoluciones<br>Guía de tallas<br>Contacto</p></div>
+    <div><h4>Marca</h4><p>Sobre nosotros<br>Materiales<br>Sostenibilidad<br>Empleo</p></div>
+    <div><h4>Síguenos</h4><p>Instagram<br>TikTok<br>Pinterest</p></div>
+  </div>
+  <div class="fword big">NOVE</div>
+  <div class="legal"><span>© 2026 Atelier Nove</span><span>Marca ficticia · proyecto de diseño web</span></div>
+</footer>
 
-<section id="contacto">
-  
-  <h2>HOLA,<br>VECINO</h2>
-  <p>¿Una foto exclusiva? ¿Una mano con los villanos del barrio? Escríbeme, aunque tarde en contestar.</p>
-  <a class="badge" href="mailto:peter@dailybugle.example">peter@dailybugle.example</a><br>
-  <span class="note">Web de fans, no oficial. Spider-Man y Peter Parker son © Marvel.</span>
-</section>
-</main>
-<footer>© QUEENS, NY · HECHO CON TELARAÑA</footer>
-<div id="cart">🛒 <span id="cn">0</span></div>
+<div id="shade"></div>
+<aside id="drawer" aria-label="Bolsa">
+  <div class="top"><span>Tu bolsa</span><button id="closeBag" data-cursor="Cerrar">Cerrar ✕</button></div>
+  <div id="items"></div>
+  <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+  <button class="pay" id="pay">Tramitar pedido</button>
+</aside>
+<div id="toast"></div>
 
 <script>
-/* ---------- datos ---------- */
-const $=s=>document.querySelector(s);
-$('#tk').innerHTML=('<span>YOUR FRIENDLY NEIGHBORHOOD ✦ QUEENS ✦ CON GRAN PODER ✦ GRAN RESPONSABILIDAD ✦ SENTIDO ARÁCNIDO ✦ </span>').repeat(1);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=n=>n.toFixed(2).replace('.',',')+' €';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-const photos=[
- ['📸','Puente de Queensboro','#3a4a7a,#c7a35a'],['🌆','Atardecer, tren 7','#e11d2e,#1b1b3a'],
- ['🍕','Pizza de las 3am','#c97b2a,#3a1d10'],['🏙️','Azotea, 22:40','#1b3a8a,#0b0d14'],
- ['🐈','El gato de la bodega','#6a5a3a,#d9cdb0'],['🕸️','Algo se movió…','#222,#e11d2e'],
- ['🚕','Taxis en Forest Hills','#ffc83d,#3a3a3a'],['🌧️','Lluvia sobre Queens','#2a3a5a,#7a8fb0']];
-$('#gal').innerHTML=photos.map((p,i)=>`<div class="photo rv" style="--r:${(i%2?1:-1)*(2+i%3)}deg;transition-delay:${i*60}ms"><div class="img" style="background:linear-gradient(135deg,${p[2].split(',').join(',')})"><span>${p[0]}</span></div><div class="cap">${p[1]}</div></div>`).join('');
+/* datos */
+const P=[
+ {id:0,n:'Abrigo largo lana',p:189,c:'#b9a98f',g:'#2a2118',s:'coat'},
+ {id:1,n:'Camiseta heavy',p:29.95,c:'#2a2a2a',g:'#ece8e1',s:'tee'},
+ {id:2,n:'Pantalón pinzas',p:59.95,c:'#6b705c',g:'#ece8e1',s:'pants'},
+ {id:3,n:'Vestido midi satén',p:79.95,c:'#8c4a32',g:'#f0dfcf',s:'dress'},
+ {id:4,n:'Bolso piel',p:119,c:'#d8d3c8',g:'#1a1a1a',s:'bag'},
+ {id:5,n:'Sneaker blanca',p:69.95,c:'#3d4a52',g:'#f4f1ea',s:'shoe'}];
+const sv=(s)=>`<svg class="g" viewBox="0 0 200 260"><use href="#${s}"/></svg>`;
+const cardHTML=(p,nm=true)=>`<div class="card" style="--c:${p.c};--gc:${p.g}">${sv(p.s)}${nm?`<span class="nm">${p.n}</span>`:''}</div>`;
 
-const suits=[
- ['Clásico','Rojo y azul. El de siempre, cosido por mí a las 4am.','🕷️','#e11d2e,#1b3a8a'],
- ['Iron Spider','Regalo de Tony. Patas mecánicas y mucha responsabilidad.','🦾','#b8860b,#7a0d14'],
- ['Negro / Simbionte','Más fuerte, más rápido… y no del todo yo.','🖤','#111,#3a3a3a'],
- ['Blanco y Rojo','Edición sigilo. Para noches sin luna.','🤍','#ddd,#e11d2e'],
- ['Spider-Punk','Chaqueta de pinchos. Guitarra incluida.','🎸','#2a0a3a,#e11d2e'],
- ['Hecho en casa','El primero. Sudadera, gafas de esquí y mucho cariño.','🧵','#555,#1b3a8a']];
-$('#suits').innerHTML=suits.map((s,i)=>`<div class="suit" style="background:linear-gradient(160deg,${s[3]})"><div class="num">0${i+1}</div><div class="ico">${s[2]}</div><h3>${s[0].toUpperCase()}</h3><p>${s[1]}</p><div class="glare"></div></div>`).join('');
+/* ring 3D */
+const ring=$('#ring');
+ring.innerHTML=P.map((p,i)=>`<div class="rc" style="--a:${i*60}deg">${cardHTML(p)}</div>`).join('');
+function setRad(){const w=ring.offsetWidth;ring.style.setProperty('--rad',(w*1.02/Math.tan(Math.PI/6)*.5+w*.9)+'px');$$('.rc',ring).forEach(e=>e.style.setProperty('--rad',(w*1.55)+'px'))}
+setRad();addEventListener('resize',setRad);
 
-const shop=[
- ['Cámara Pentax K1000','Mi fiel compañera. 35mm, cero pantallas.','📷',129,'#1b3a8a'],
- ['Lanzarredes (prototipo)','Fluido casero. Cuidado, se agota.','🧪',49,'#e11d2e'],
- ['Máscara de repuesto','Talla única. Lavar a mano.','🎭',35,'#3a1d10'],
- ['Póster “Con gran poder…”','Impresión A2, papel mate.','🖼️',24,'#7a5a1a'],
- ['Sudadera Queens','Algodón. Sin telarañas visibles.','🧥',65,'#222'],
- ['Pack de carretes','Cinco rollos B/N. Los que sobran de Peter.','🎞️',18,'#4a4a6a']];
-$('#shop').innerHTML=shop.map((s,i)=>`<div class="item rv"><div class="pic" style="background:linear-gradient(135deg,${s[4]},#0b0d14)">${s[2]}</div><h3>${s[0]}</h3><small>${s[1]}</small><div class="row"><b>${s[3]} €</b><button data-add>Añadir</button></div></div>`).join('');
+/* productos */
+$('#prods').innerHTML=P.map(p=>`<article class="prod" data-id="${p.id}"><div data-cursor="Ver">${cardHTML(p,false)}</div>
+ <div class="meta"><span>${p.n}</span><span>${fmt(p.p)}</span></div>
+ <div class="sizes">${['XS','S','M','L'].map((s,i)=>`<button class="${i==2?'on':''}" data-size="${s}">${s}</button>`).join('')}</div>
+ <button class="add" data-add>Añadir a la bolsa</button></article>`).join('');
+$$('.sizes').forEach(g=>g.addEventListener('click',e=>{if(e.target.dataset.size){$$('button',g).forEach(b=>b.classList.remove('on'));e.target.classList.add('on')}}));
 
-let cart=0;
-document.addEventListener('click',e=>{
-  if(e.target.matches('[data-add]')){cart++;$('#cn').textContent=cart;const c=$('#cart');c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),180);e.target.textContent='✓ Añadido';setTimeout(()=>e.target.textContent='Añadir',1200)}
+/* lookbook */
+const looks=[
+ {p:P[0],t:'Capa<br>sobre<br>capa',d:'El abrigo largo en lana sobre punto fino. Silueta recta, hombro caído.',bg:'#b9a98f',g:'#2a2118'},
+ {p:P[3],t:'Satén<br>de noche',d:'Vestido midi con caída suave. Del trabajo a la cena sin cambiar nada.',bg:'#8c4a32',g:'#f0dfcf'},
+ {p:P[2],t:'Pinza<br>y calma',d:'Pantalón de pinzas en verde musgo. Tiro alto, pierna recta, cero esfuerzo.',bg:'#6b705c',g:'#ece8e1'}];
+const lkpin=$('#lkpin');
+looks.forEach((l,i)=>{lkpin.insertAdjacentHTML('beforeend',`<div class="lk" style="--c:${l.bg};--gc:${l.g};z-index:${i+1}"><div class="ghost big">0${i+1}</div><svg class="g" viewBox="0 0 200 260"><use href="#${l.p.s}"/></svg><div class="cap"><h3>${l.t}</h3><p>${l.d}</p></div><div class="no">Look 0${i+1}</div></div>`)});
+const lks=$$('.lk',lkpin);
+
+/* manifiesto */
+const mp=$('#mp');mp.innerHTML=mp.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const mw=$$('span',mp);
+
+/* categorias preview */
+const prev=$('#prev');
+$$('.cat').forEach(c=>{
+  c.addEventListener('mouseenter',()=>{const p=P[+c.dataset.i];prev.innerHTML=cardHTML(p,false);prev.classList.add('on')});
+  c.addEventListener('mouseleave',()=>prev.classList.remove('on'));
 });
+$$('.cat').forEach(c=>c.addEventListener('click',e=>{e.preventDefault();$('#coll').scrollIntoView({behavior:'smooth'})}));
 
-/* ---------- mapa ---------- */
-document.querySelectorAll('.pin').forEach(p=>{
-  const f=()=>{$('#mapinfo').textContent=p.dataset.i};
-  p.addEventListener('mouseenter',f);p.addEventListener('click',f);
+/* cursor */
+const dot=$('#dot'),lbl=$('#lbl');let mx=innerWidth/2,my=innerHeight/2,dx=mx,dy=my,nx=0,ny=0;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;nx=mx/innerWidth-.5;ny=my/innerHeight-.5;lbl.style.left=mx+'px';lbl.style.top=my+'px';prev.style.left=mx+'px';prev.style.top=my+'px'});
+document.addEventListener('mouseover',e=>{
+  const t=e.target.closest('[data-cursor]');
+  if(t){dot.classList.add('hot');lbl.textContent=t.dataset.cursor;lbl.classList.add('on')}
+  else if(e.target.closest('a,button,input')){dot.classList.add('hot');lbl.classList.remove('on')}
+  else{dot.classList.remove('hot');lbl.classList.remove('on')}
 });
+/* el texto del cursor queda sobre blanco (difference): usar color oscuro solo si hay hot */
 
-/* ---------- reveal ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
-/* ---------- cursor ---------- */
-const cur=$('#cur');let mx=innerWidth/2,my=innerHeight/2;
-addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
-document.querySelectorAll('a,button,.pin,.suit,.photo,.dual').forEach(el=>{
-  el.addEventListener('mouseenter',()=>cur.classList.add('big'));
-  el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
-});
-
-/* ---------- hero 3D tilt ---------- */
-const hi=$('#heroIn');
-addEventListener('mousemove',e=>{
-  const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
-  hi.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`;
-});
-
-/* ---------- trajes 3D tilt ---------- */
-document.querySelectorAll('.suit').forEach(c=>{
-  c.addEventListener('mousemove',e=>{
-    const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-    c.style.transform=`rotateY(${(x-.5)*24}deg) rotateX(${(.5-y)*24}deg) scale(1.03)`;
-    c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%');
-  });
-  c.addEventListener('mouseleave',()=>c.style.transform='');
-});
-
-/* ---------- slider con/sin máscara ---------- */
-const box=$('#dual-box');
-function setX(cx){const r=box.getBoundingClientRect();const p=Math.max(2,Math.min(98,(cx-r.left)/r.width*100));box.style.setProperty('--x',p+'%')}
-let drag=false;
-box.addEventListener('pointerdown',e=>{drag=true;box.setPointerCapture(e.pointerId);setX(e.clientX)});
-box.addEventListener('pointermove',e=>{if(drag||e.pointerType==='mouse')setX(e.clientX)});
-box.addEventListener('pointerup',()=>drag=false);
-
-/* ---------- telarañas + sentido arácnido ---------- */
-const cv=$('#web'),cx=cv.getContext('2d');
-let W,H,nodes=[];
-function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;nodes=Array.from({length:Math.min(70,Math.floor(W/20))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}))}
-size();addEventListener('resize',size);
-function draw(){
-  cx.clearRect(0,0,W,H);
-  for(const n of nodes){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1}
-  for(let i=0;i<nodes.length;i++){
-    const a=nodes[i];
-    for(let j=i+1;j<nodes.length;j++){
-      const b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);
-      if(d<150){cx.strokeStyle=`rgba(243,236,220,${.1*(1-d/150)})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
-    }
-    const dm=Math.hypot(a.x-mx,a.y-my);
-    if(dm<220){cx.strokeStyle=`rgba(225,29,46,${.7*(1-dm/220)})`;cx.lineWidth=1.4;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mx,my);cx.stroke()}
-  }
-  requestAnimationFrame(draw);
+/* bolsa */
+let cart=[];
+const drawer=$('#drawer'),shade=$('#shade');
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+function renderCart(){
+  const n=cart.reduce((a,i)=>a+i.q,0);$('#bn').textContent=n;
+  $('#items').innerHTML=cart.length?cart.map((i,k)=>{const p=P[i.id];return `<div class="li">${cardHTML(p,false)}<div><b>${p.n}</b>Talla ${i.s}<br>${fmt(p.p)}<div class="q"><button data-d="-1" data-k="${k}">−</button>${i.q}<button data-d="1" data-k="${k}">+</button></div></div><button data-rm="${k}" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a867e">Quitar</button></div>`}).join(''):'<div class="empty">Tu bolsa está vacía.</div>';
+  $('#total').textContent=fmt(cart.reduce((a,i)=>a+i.q*P[i.id].p,0));
 }
-draw();
-let st;
-addEventListener('click',()=>{const s=$('#sense');s.classList.add('on');clearTimeout(st);st=setTimeout(()=>s.classList.remove('on'),350)});
+function openBag(v=true){drawer.classList.toggle('on',v);shade.classList.toggle('on',v)}
+$('#openBag').addEventListener('click',e=>{e.preventDefault();openBag()});
+$('#closeBag').addEventListener('click',()=>openBag(false));shade.addEventListener('click',()=>openBag(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')openBag(false)});
+document.addEventListener('click',e=>{
+  const add=e.target.closest('[data-add]');
+  if(add){const pr=add.closest('.prod'),id=+pr.dataset.id,s=$('.sizes .on',pr).dataset.size;
+    const f=cart.find(i=>i.id===id&&i.s===s);f?f.q++:cart.push({id,s,q:1});renderCart();toast('Añadido · '+P[id].n+' ('+s+')');
+    add.textContent='✓ Añadido';setTimeout(()=>add.textContent='Añadir a la bolsa',1200)}
+  const d=e.target.closest('[data-d]');if(d){const it=cart[+d.dataset.k];it.q+=+d.dataset.d;if(it.q<1)cart.splice(+d.dataset.k,1);renderCart()}
+  const r=e.target.closest('[data-rm]');if(r){cart.splice(+r.dataset.rm,1);renderCart()}
+});
+$('#pay').addEventListener('click',()=>{if(!cart.length)return toast('Tu bolsa está vacía');toast('Demo: aquí iría el pago');});
+$('#nf').addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast('Gracias. Te escribiremos pronto.')});
+renderCart();
+
+/* scroll inmersivo */
+const hero=$('#hero'),hword=$('#hword'),mani=$('#mani'),coll=$('#coll'),track=$('#track'),look=$('#look'),pbar=$('#prog i'),lkn=$('#lkn');
+function prog(el){const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight),0,1)}
+function sizeColl(){coll.style.height=(track.scrollWidth-innerWidth+innerHeight)+'px'}
+sizeColl();addEventListener('resize',sizeColl);addEventListener('load',sizeColl);
+let spin=0,rx=0,ry=0,last=performance.now();
+function frame(t){
+  const dt=Math.min(50,t-last);last=t;
+  const y=scrollY;
+  dx+=(mx-dx)*.25;dy+=(my-dy)*.25;dot.style.left=dx+'px';dot.style.top=dy+'px';
+  /* hero */
+  if(y<innerHeight*1.2){
+    if(!reduce)spin+=dt*.008;
+    rx+=((-ny*14)-rx)*.06;ry+=((nx*40)-ry)*.06;
+    ring.style.transform=`translateZ(${-y*.4}px) rotateX(${rx}deg) rotateY(${spin+y*.12+ry}deg)`;
+    hword.style.transform=`translateY(calc(-52% + ${y*.35}px)) scale(${1+y*.0006})`;
+    hword.style.opacity=clamp(1-y/(innerHeight*.9),0,1);
+  }
+  /* manifiesto */
+  const pm=prog(mani),lit=pm*mw.length*1.25;
+  mw.forEach((w,i)=>w.style.opacity=.14+.86*clamp(lit-i,0,1));
+  /* colección horizontal */
+  const pc=prog(coll);
+  track.style.transform=`translateX(${-pc*(track.scrollWidth-innerWidth)}px)`;
+  pbar.style.width=pc*100+'%';
+  /* lookbook */
+  const pl=prog(look),q=clamp(pl*2.3,0,2);
+  lks.forEach((l,i)=>{
+    const r=i===0?1:clamp(q-(i-1),0,1);
+    l.style.clipPath=`inset(${(1-r)*100}% 0 0 0)`;
+    const s=$('svg',l);s.style.transform=`scale(${1.18-.18*r}) translateY(${(1-r)*6}vh)`;
+  });
+  lkn.textContent='0'+(1+Math.round(q));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* preloader */
+const pc=$('#pc');let c=0;
+const iv=setInterval(()=>{c+=Math.ceil(Math.random()*9);if(c>=100){c=100;clearInterval(iv);setTimeout(()=>{$('#pre').classList.add('done');document.body.classList.remove('lock')},350)}pc.textContent=c},reduce?1:45);
+
+/* anclas suaves */
+$$('nav a[href^="#"]:not(#openBag)').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})}));
 </script>
 </body>
 </html>
